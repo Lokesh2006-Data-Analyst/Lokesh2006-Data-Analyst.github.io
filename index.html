@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Lokesh | Data Analyst Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 5rem 8% 4rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        header h2 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            color: #fff;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background: var(--bg-card);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.8rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-box {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-box h3 {
+            color: var(--accent);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: #0f172a;
+            color: var(--text-main);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            padding: 1.8rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.7rem;
+            color: #fff;
+        }
+
+        .tech-stack {
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .project-card ul {
+            padding-left: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .project-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Experience & Education */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 1.6rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .card .date {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .card .sub {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Certifications */
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .cert-list li {
+            background: var(--bg-card);
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            font-size: 0.92rem;
+        }
+
+        /* Contact Footer */
+        footer {
+            background: #0b1120;
+            padding: 3.5rem 8%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .copy {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">M. LOKESH</div>
+        <ul class="nav-links">
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience & Education</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <span class="badge">Open to Data Analyst Roles</span>
+        <h1>Hi, I'm M. Lokesh</h1>
+        <h2>Data Analyst | Power BI • SQL • Python • Excel</h2>
+        <p>
+            Motivated and detail-oriented B.Sc. Computer Science graduate skilled in data cleaning, 
+            exploratory data analysis, KPI reporting, and interactive dashboard development to turn raw data into actionable business insights.
+        </p>
+        <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">View My Projects</a>
+            <a href="https://github.com/Lokesh2006-Data-Analyst" target="_blank" class="btn btn-outline">GitHub Profile</a>
+            <a href="https://www.linkedin.com/in/lokesh-muragan-585305327" target="_blank" class="btn btn-outline">LinkedIn</a>
+        </div>
+    </header>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-box">
+                <h3>Programming & Databases</h3>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">MySQL</span>
+                </div>
+            </div>
+            <div class="skill-box">
+                <h3>Data Visualization & BI</h3>
+                <div class="tags">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">DAX</span>
+                    <span class="tag">Power Query</span>
+                    <span class="tag">Dashboard Development</span>
+                    <span class="tag">KPI Reporting</span>
+                </div>
+            </div>
+            <div class="skill-box">
+                <h3>Data Analysis & Libraries</h3>
+                <div class="tags">
+                    <span class="tag">Advanced Excel</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">NumPy</span>
+                    <span class="tag">Data Cleaning</span>
+                    <span class="tag">EDA</span>
+                </div>
+            </div>
+            <div class="skill-box">
+                <h3>AI & Productivity Tools</h3>
+                <div class="tags">
+                    <span class="tag">ChatGPT</span>
+                    <span class="tag">Microsoft Copilot</span>
+                    <span class="tag">MS Word</span>
+                    <span class="tag">PowerPoint</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Data Analytics Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div>
+                    <h3>Tamil Nadu News Channel TRP Analysis Dashboard</h3>
+                    <div class="tech-stack">Power BI • Power Query • Excel • DAX</div>
+                    <ul>
+                        <li>Developed a performance analytics dashboard comparing TRP ratings, YouTube views, X (Twitter) followers, and district-wise engagement.</li>
+                        <li>Cleaned and transformed multi-source datasets using Power Query and built DAX measures for TRP calculation.</li>
+                        <li>Designed dynamic KPI cards and interactive filters for executive reporting.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Amazon E-commerce Ad Campaign Analytics</h3>
+                    <div class="tech-stack">Power BI • SQL • Excel • DAX</div>
+                    <ul>
+                        <li>Designed an end-to-end interactive Power BI dashboard analyzing 1,000+ e-commerce advertising records.</li>
+                        <li>Tracked Sales, Ad Spend, ROAS, ACOS, CTR, CPC, Conversion Rate, Clicks, and Impressions.</li>
+                        <li>Compared category-wise performance to identify top-performing ad campaigns.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Zudio Retail Sales Analysis</h3>
+                    <div class="tech-stack">Power BI • Python • SQL • Excel • Power Query • DAX</div>
+                    <ul>
+                        <li>Built an end-to-end Business Intelligence dashboard analyzing retail sales, revenue, profit, and product categories.</li>
+                        <li>Performed data cleaning and transformation via Power Query to surface actionable retail insights.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Transaction Analysis Dashboard</h3>
+                    <div class="tech-stack">SQL • Excel • Power BI</div>
+                    <ul>
+                        <li>Analyzed financial transaction data and payment trends across volume, revenue, and payment methods.</li>
+                        <li>Used SQL queries to extract, filter, and aggregate records for interactive KPI tracking.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+        <h2 class="section-title">Internship & Education</h2>
+        <div class="timeline-grid">
+            <div class="card">
+                <span class="date">May 2025 – June 2025</span>
+                <h3>Machine Learning Intern</h3>
+                <div class="sub">Techxonic Innovation, Bangalore</div>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">
+                    Gained hands-on knowledge of Machine Learning concepts, fundamental algorithms, and real-world analytical applications.
+                </p>
+            </div>
+            <div class="card">
+                <span class="date">2023 – 2026 | CGPA: 8.0</span>
+                <h3>B.Sc. Computer Science</h3>
+                <div class="sub">Government Arts and Science College, Thennangur, Vandavasi</div>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">
+                    Affiliated with Thiruvalluvar University. Built strong foundations in programming, databases, and statistical data analysis.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <ul class="cert-list">
+            <li>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate — <strong>Oracle University</strong></li>
+            <li>Data Analyst Training — <strong>SLA Institute</strong></li>
+            <li>Data Visualization Using Python — <strong>Infosys</strong></li>
+            <li>Exploratory Data Analysis — <strong>Infosys</strong></li>
+            <li>Advanced Microsoft Excel Certification — <strong>CSC</strong></li>
+            <li>Python Programming — <strong>CSC</strong></li>
+            <li>Startup Empire — <strong>SLA Institute</strong></li>
+            <li>Prompt Engineering — <strong>Chennai Youth Literary Festival (CYLF)</strong></li>
+        </ul>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-info">
+            <span>📍 Thiruvannamalai, Tamil Nadu, India</span>
+            <span>📞 +91 9042254536</span>
+            <span>✉️ <a href="mailto:lokeshmurugan1996@gmail.com">lokeshmurugan1996@gmail.com</a></span>
+        </div>
+        <div class="btn-group">
+            <a href="https://github.com/Lokesh2006-Data-Analyst" target="_blank" class="btn btn-outline">GitHub</a>
+            <a href="https://www.linkedin.com/in/lokesh-muragan-585305327" target="_blank" class="btn btn-outline">LinkedIn</a>
+        </div>
+        <p class="copy">© 2026 M. Lokesh. Built for Data Analytics Portfolio.</p>
+    </footer>
+
+</body>
+</html>
